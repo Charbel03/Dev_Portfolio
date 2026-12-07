@@ -23,33 +23,35 @@ interface Job {
 export class Experience {
   protected readonly jobs: Job[] = [
     {
-      period: { sv: 'jun 2026 — nu', en: 'Jun 2026 — present' },
+      period: { sv: 'jun 2026 — nov 2026', en: 'Jun 2026 — Nov 2026' },
       title: { sv: 'Junior Backend Developer', en: 'Junior Backend Developer' },
-      company: 'Dibz',
-      current: true,
+      company: 'Dibz · Stockholm',
       points: [
         {
-          sv: 'Utvecklar och underhåller backendlösningar i Python med <b>Selenium</b>, <b>requests</b> och <b>cron jobs</b> för automatisering och användarflöden, bland annat utskick av SMS och mejl via <b>Sinch</b> och <b>Infobip</b>.',
-          en: 'Develop and maintain backend solutions in Python using <b>Selenium</b>, <b>requests</b> and <b>cron jobs</b> for automation and user flows, including SMS and email delivery via <b>Sinch</b> and <b>Infobip</b>.',
+          sv: 'Utvecklade och underhöll backendlösningar i <b>Python</b> på <b>AWS</b> med <b>Lambda-mikrotjänster</b>, <b>API Gateway</b>, <b>SQS</b>, <b>DynamoDB</b> och <b>ECS</b>, samt automatiserade användarflöden med <b>Selenium</b>, <b>Requests</b> och <b>cron jobs</b>.',
+          en: 'Developed and maintained backend solutions in <b>Python</b> on <b>AWS</b> using <b>Lambda microservices</b>, <b>API Gateway</b>, <b>SQS</b>, <b>DynamoDB</b> and <b>ECS</b>, and automated user flows with <b>Selenium</b>, <b>Requests</b> and <b>cron jobs</b>.',
         },
         {
-          sv: 'Ansvarar för integrationerna mot bostadsköer och hyresvärdar som <b>Heimstaden</b>, inklusive deras KPI:er. Övervakar login- och registreringsflödena så att användarnas intresseanmälningar hålls uppdaterade, och felsöker och löser problem när ändringar eller fel påverkar flödena.',
-          en: 'Responsible for our integrations with housing queues and landlords such as <b>Heimstaden</b>, including their KPIs. Monitor the login and registration flows that keep users\' housing applications up to date, and troubleshoot and fix issues when changes or errors affect them.',
+          sv: 'Ansvarade för drift och felsökning av login- och registreringsköer. Använde <b>CloudWatch</b> för loggövervakning och <b>S3</b> för bildhantering, och åtgärdade snabbt fel som påverkade användarflödena.',
+          en: 'Responsible for operating and troubleshooting login and registration queues. Used <b>CloudWatch</b> for log monitoring and <b>S3</b> for image handling, and quickly resolved issues affecting user flows.',
         },
         {
-          sv: 'Använder <b>AWS CloudWatch</b> för loggövervakning och felsökning, och <b>AWS S3</b> för att hantera bilder kopplade till köerna.',
-          en: 'Use <b>AWS CloudWatch</b> for log monitoring and troubleshooting, and <b>AWS S3</b> to manage images linked to the queues.',
+          sv: 'Analyserade data med <b>SQL</b> i <b>AWS Athena</b> mot en snapshot av produktionsdatabasen.',
+          en: 'Analyzed data with <b>SQL</b> in <b>AWS Athena</b> against a snapshot of the production database.',
         },
         {
-          sv: 'Administrerar köer via <b>Postman</b>: skapar, ändrar, aktiverar och inaktiverar dem.',
-          en: 'Manage queues through <b>Postman</b>: creating, updating, activating and deactivating them.',
+          sv: 'Fungerade som <b>andrahandssupport</b> (2nd line): samarbetade direkt med supportteamet, felsökte ärenden och skapade eller anpassade <b>API:er</b> efter deras behov.',
+          en: 'Served as <b>2nd line support</b>: collaborated directly with the support team, troubleshot tickets, and created or adapted <b>APIs</b> to their needs.',
         },
         {
-          sv: 'Arbetar i tvåveckorssprintar med sprintplanering, regelbundna teammöten, tech syncs och tech demos.',
-          en: 'Work in two-week sprints with sprint planning, regular team meetings, tech syncs and tech demos.',
+          sv: 'Arbetade agilt i tvåveckorssprintar med <b>Jira</b> och <b>Slack</b>, använde <b>Claude AI</b> i utvecklingen och skapade egna <b>Claude Skills</b> för att effektivisera återkommande arbetsflöden.',
+          en: 'Worked agile in two-week sprints with <b>Jira</b> and <b>Slack</b>, used <b>Claude AI</b> in development, and built custom <b>Claude Skills</b> to streamline recurring workflows.',
         },
       ],
-      tags: ['Python', 'Selenium', 'requests', 'cron', 'AWS CloudWatch', 'AWS S3', 'Postman', 'Sinch', 'Infobip', 'Scrum'],
+      tags: [
+        'Python', 'AWS Lambda', 'API Gateway', 'SQS', 'DynamoDB', 'ECS', 'AWS CloudWatch', 'AWS S3', 'AWS Athena',
+        'SQL', 'Selenium', 'Requests', 'cron', 'Jira', 'Slack', 'Claude AI', 'Scrum',
+      ],
     },
     {
       period: { sv: 'jan 2025 — apr 2025', en: 'Jan 2025 — Apr 2025' },

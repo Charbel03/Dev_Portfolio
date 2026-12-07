@@ -20,11 +20,13 @@
 .logo {
   font-family: var(--mono); font-size: 14px; font-weight: 700; color: var(--fg);
   display: flex; align-items: center; gap: 2px; white-space: nowrap;
+  min-width: calc(9ch + 16px);
 }
 .cursor {
   display: inline-block; width: 8px; height: 16px; background: var(--accent);
   margin-left: 4px; animation: blink 1.1s steps(1) infinite;
 }
+.cursor.solid { animation: none; }
 
 .nav {
   flex: 1 1 0; min-width: 0; display: flex; gap: 2px; overflow-x: auto; scrollbar-width: none;

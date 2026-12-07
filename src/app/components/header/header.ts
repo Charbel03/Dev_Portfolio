@@ -1,5 +1,12 @@
-import { Component, computed, inject } from '@angular/core';
+import { Component, DestroyRef, computed, inject, signal } from '@angular/core';
+import { prefersReducedMotion } from '../../config';
 import { PreferencesService } from '../../services/preferences.service';
+
+const WORD = 'charbel';
+const TYPE_MS = 120;
+const DELETE_MS = 70;
+const HOLD_FULL_MS = 2400;
+const HOLD_EMPTY_MS = 600;
 
 @Component({
   selector: 'app-header',
@@ -19,4 +26,35 @@ export class Header {
   ];
 
   protected readonly dark = computed(() => this.prefs.theme() === 'dark');
+
+  private readonly reduced = prefersReducedMotion();
+  protected readonly typed = signal(this.reduced ? WORD : '');
+  protected readonly typing = signal(false);
+
+  constructor() {
+    if (this.reduced) return;
+
+    let deleting = false;
+    let timer: ReturnType<typeof setTimeout>;
+
+    const step = () => {
+      const len = this.typed().length;
+      if (deleting && len === 0) {
+        deleting = false;
+        this.typing.set(false);
+        timer = setTimeout(step, HOLD_EMPTY_MS);
+      } else if (!deleting && len === WORD.length) {
+        deleting = true;
+        this.typing.set(false);
+        timer = setTimeout(step, HOLD_FULL_MS);
+      } else {
+        this.typing.set(true);
+        this.typed.set(WORD.slice(0, len + (deleting ? -1 : 1)));
+        timer = setTimeout(step, deleting ? DELETE_MS : TYPE_MS + Math.random() * 60);
+      }
+    };
+
+    timer = setTimeout(step, HOLD_EMPTY_MS);
+    inject(DestroyRef).onDestroy(() => clearTimeout(timer));
+  }
 }

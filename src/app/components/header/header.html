@@ -1,8 +1,8 @@
 <header class="header" data-header>
   <div class="progress" data-progress></div>
   <div class="bar">
-    <a href="#top" class="logo">
-      <span class="c-acc">~/</span><span>charbel</span><span class="cursor"></span>
+    <a href="#top" class="logo" aria-label="charbel">
+      <span class="c-acc" aria-hidden="true">~/</span><span aria-hidden="true">{{ typed() }}</span><span class="cursor" [class.solid]="typing()"></span>
     </a>
 
     <nav class="nav" data-hnav>
